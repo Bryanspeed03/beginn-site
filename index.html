@@ -11,12 +11,12 @@
   <meta property="og:title" content="Bryan Davila">
   <meta property="og:description" content="Tech work, a trading card business, and gaming.">
   <meta property="og:image" content="https://beginn.me/assets/og.png">
+  <link rel="canonical" href="https://beginn.me/">
   <meta property="og:url" content="https://beginn.me/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0A0B0D">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <style>
     :root {
       --bg: #0A0B0D;
@@ -82,10 +82,11 @@
     .hero .wrap { position: relative; z-index: 1; padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; align-items: center; text-align: center; }
     .logo-tile { width: 64px; height: 64px; border-radius: 16px; display: block; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 12px 40px rgba(150, 170, 210, 0.18); }
     .hero h1 {
+      padding-bottom: 0.14em; /* room for the tail of the y, or the gradient cuts it off */
       margin-top: 32px; font-size: clamp(42px, 12vw, 76px); line-height: 1; font-weight: 600; letter-spacing: -0.05em;
       background: linear-gradient(180deg, #FFFFFF 30%, #A9AFB8); -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    .hero p { margin-top: 22px; font-size: 20px; color: var(--muted); max-width: 30em; }
+    .hero p { margin-top: 12px; font-size: 20px; color: var(--muted); max-width: 30em; }
     .ctas { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; justify-content: center; }
     .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: background-color 150ms ease, border-color 150ms ease, transform 150ms var(--ease), box-shadow 200ms ease; }
     .btn:active { transform: scale(0.97); }
@@ -118,7 +119,6 @@
     .ico svg { width: 24px; height: 24px; }
     .door:hover .ico { background: rgb(var(--c)); color: var(--bg); transform: rotate(-6deg) scale(1.06); }
     .addr { font-family: "Geist Mono", monospace; font-size: 13px; color: var(--dim); }
-    .soon { font-size: 12px; color: #C9CDD3; border: 1px solid #2E333A; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
     .door h2 { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; }
     .door p { margin-top: 6px; font-size: 15px; color: var(--muted); }
     .enter { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--muted); transition: color 200ms ease; }
@@ -131,7 +131,7 @@
     .door-work p { margin-top: 12px; font-size: 17px; max-width: 26em; }
     .door-work .enter { margin-top: 24px; }
     .door-cards { --c: 230, 211, 179; min-height: 200px; }
-    .door-cards .enter { margin-top: 14px; }
+    .door-cards .enter, .door-games .enter { margin-top: 14px; }
     .door-games { --c: 255, 154, 60; min-height: 200px; }
     .door-writing { --c: 126, 217, 176; grid-column: span 3; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 22px 28px; }
     .door-writing .ico { width: 40px; height: 40px; border-radius: 10px; }
@@ -162,7 +162,7 @@
       .nav-link, .nav-sep { display: none; }
       .hero .wrap { padding-top: 40px; padding-bottom: 48px; }
       .hero h1 { margin-top: 24px; }
-      .hero p { margin-top: 16px; font-size: 17px; }
+      .hero p { margin-top: 10px; font-size: 17px; }
       .ctas { margin-top: 28px; width: 100%; }
       .ctas .btn { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
       .doors { gap: 12px; padding-top: 0; }
@@ -195,7 +195,7 @@
       <div class="nav-right">
         <a class="nav-link" href="/work/">Work</a>
         <a class="nav-link" href="/cards/">Cards</a>
-        <a class="nav-link" href="#games">Gaming</a>
+        <a class="nav-link" href="/gaming/">Gaming</a>
         <span class="nav-sep" aria-hidden="true"></span>
         <a class="icon-btn" href="https://github.com/Bryanspeed03" aria-label="GitHub"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.930,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg></a>
         <a class="icon-btn" href="https://linkedin.com/in/bryandavila/" aria-label="LinkedIn"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg></a>
@@ -241,16 +241,17 @@
         </div>
       </a>
 
-      <div class="door door-games" id="games">
+      <a class="door door-games" href="/gaming/">
         <div class="door-top">
           <span class="ico"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,112H152a8,8,0,0,1,0-16h24a8,8,0,0,1,0,16ZM104,96H96V88a8,8,0,0,0-16,0v8H72a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16ZM241.48,200.65a36,36,0,0,1-54.94,4.81c-.12-.12-.24-.24-.35-.37L146.48,160h-37L69.81,205.09l-.35.37A36.08,36.08,0,0,1,44,216,36,36,0,0,1,8.56,173.75a.68.68,0,0,1,0-.14L24.93,89.52A59.88,59.88,0,0,1,83.89,40H172a60.08,60.08,0,0,1,59,49.25c0,.06,0,.12,0,.18l16.37,84.17a.68.68,0,0,1,0,.14A35.74,35.74,0,0,1,241.48,200.65ZM172,144a44,44,0,0,0,0-88H83.89A43.9,43.9,0,0,0,40.68,92.37l0,.13L24.3,176.59A20,20,0,0,0,58,194.3l41.92-47.59a8,8,0,0,1,6-2.71Zm59.7,32.59-8.74-45A60,60,0,0,1,172,160h-4.2L198,194.31a20.09,20.09,0,0,0,17.46,5.39,20,20,0,0,0,16.23-23.11Z"/></svg></span>
-          <span class="soon">Coming soon</span>
+          <span class="addr">beginn.me/gaming</span>
         </div>
         <div>
           <h2>Gaming</h2>
           <p>My PC build, what I'm playing, and streams.</p>
+          <span class="enter">Open<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span>
         </div>
-      </div>
+      </a>
 
       <a class="door door-writing" href="https://hydroxide.me">
         <span class="ico"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M248,92.68a15.86,15.86,0,0,0-4.69-11.31L174.63,12.68a16,16,0,0,0-22.63,0L123.57,41.11l-58,21.77A16.06,16.06,0,0,0,55.35,75.23L32.11,214.68A8,8,0,0,0,40,224a8.4,8.4,0,0,0,1.32-.11l139.44-23.24a16,16,0,0,0,12.35-10.17l21.77-58L243.31,104A15.87,15.87,0,0,0,248,92.68Zm-69.87,92.19L63.32,204l47.37-47.37a28,28,0,1,0-11.32-11.32L52,192.7,71.13,77.86,126,57.29,198.7,130ZM112,132a12,12,0,1,1,12,12A12,12,0,0,1,112,132Zm96-15.32L139.31,48l24-24L232,92.68Z"/></svg></span>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bryan Davila, Gaming</title>
+  <meta name="description" content="What Bryan Davila (Beginn_) plays and streams, and the PC he built.">
+  <link rel="icon" href="/assets/favicon-games.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:title" content="Beginn_">
+  <meta property="og:description" content="Games, streams and my PC build.">
+  <meta property="og:image" content="https://beginn.me/assets/og-gaming.jpg">
+  <link rel="canonical" href="https://beginn.me/gaming/">
+  <meta property="og:url" content="https://beginn.me/gaming/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0A0B0D">
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <style>
+    /* Colors. "accent" is the gaming-page amber. */
+    :root {
+      --bg: #0A0B0D;
+      --surface: #111316;
+      --surface-2: #15181C;
+      --surface-3: #0F1114;
+      --line: #1C1F24;
+      --border: #23272D;
+      --border-strong: #2A2F36;
+      --text: #ECEEF0;
+      --muted: #9BA1A9;
+      --dim: #7C838C;
+      --accent: #FF9A3C;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    /* Written for phones first. Wider screens are handled at the bottom. */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Geist", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-wrap: break-word;
+    }
+    main { overflow-x: clip; }
+    a { color: var(--text); }
+    a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 8px; }
+    h1, h2, h3, p, ol { margin: 0; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+
+    /* Nav */
+    .nav { border-bottom: 1px solid var(--line); }
+    .nav .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; min-width: 0; white-space: nowrap; }
+    .brand img { width: 28px; height: 28px; display: block; flex-shrink: 0; }
+    .nav-right { display: flex; align-items: center; gap: 4px; font-size: 14px; }
+    .nav-link { display: none; color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 10px; transition: color 150ms ease, background-color 150ms ease; }
+    .nav-link:hover { color: var(--text); background: #16191D; }
+    .nav-home { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 10px; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--text); text-decoration: none; font-size: 14px; transition: border-color 150ms ease, background-color 150ms ease; }
+    .nav-home:hover { border-color: #4A515A; background: #16191D; }
+    .nav-home svg { width: 16px; height: 16px; }
+    .nav-sep { display: none; width: 1px; height: 20px; background: var(--border); margin: 0 8px; }
+    .icon-btn { width: 44px; height: 44px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); transition: color 150ms ease, background-color 150ms ease, transform 150ms var(--ease); }
+    .icon-btn:hover { color: var(--text); background: #16191D; transform: translateY(-1px); }
+    .icon-btn svg { width: 22px; height: 22px; }
+
+    /* Header */
+    .hero { padding-top: 40px; padding-bottom: 48px; }
+    .hello { font-family: "Geist Mono", monospace; font-size: 13px; color: var(--accent); margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(38px, 11vw, 64px); line-height: 1.02; font-weight: 600; letter-spacing: -0.045em; max-width: 11em; }
+    .hero-sub { margin-top: 16px; font-size: 17px; color: var(--muted); max-width: 28em; }
+    .ctas { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border-radius: 12px; font-weight: 600; text-decoration: none; transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease, box-shadow 200ms ease; }
+    .btn:active { transform: scale(0.98); }
+    .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .btn-primary { background: var(--accent); color: var(--bg); }
+    .btn-primary:hover { box-shadow: 0 0 0 4px rgba(255, 154, 60, 0.18); }
+    .btn-ghost { border: 1px solid var(--border-strong); font-weight: 500; }
+    .btn-ghost:hover { border-color: #4A515A; background: var(--surface); }
+
+    /* Sections */
+    .section { padding: 56px 0; border-top: 1px solid var(--line); }
+    .section-title { font-size: 30px; font-weight: 600; letter-spacing: -0.035em; }
+    .section-lead { margin-top: 8px; color: var(--muted); font-size: 16px; max-width: 34em; }
+    .section-body { margin-top: 24px; }
+
+    /* Games */
+    .buy-types { display: grid; gap: 12px; }
+    .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .tile h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+    .tile p { margin-top: 4px; color: var(--muted); font-size: 15px; }
+    .games { display: grid; gap: 12px; }
+    .tile .tag { display: inline-block; margin-bottom: 14px; font-size: 12px; color: var(--accent); border: 1px solid rgba(255, 154, 60, 0.35); border-radius: 999px; padding: 3px 10px; }
+    .tile.main h3 { font-size: 28px; letter-spacing: -0.03em; }
+
+    /* PC parts */
+    .parts { margin-bottom: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+    .parts > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 14px 18px; align-items: baseline; }
+    .parts > div + div { border-top: 1px solid var(--line); }
+    .parts dt { font-size: 14px; color: var(--dim); }
+    .parts dd { margin: 0; font-weight: 500; }
+    .fact-ico { border-radius: 10px; background: #1A1D22; color: var(--accent); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .fact-ico svg { width: 20px; height: 20px; }
+
+    /* Shop and follow link rows */
+    .links { display: grid; gap: 12px; }
+    .link-card { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; text-decoration: none; transition: border-color 150ms ease, transform 150ms var(--ease); }
+    .link-card:hover { border-color: rgba(255, 154, 60, 0.5); transform: translateY(-2px); }
+    .link-card .fact-ico { width: 44px; height: 44px; }
+    .link-card .text { flex: 1; min-width: 0; }
+    .link-card strong { display: block; font-weight: 600; }
+    .link-card span.handle { display: block; font-family: "Geist Mono", monospace; font-size: 13px; color: var(--dim); }
+    .link-card .go { width: 18px; height: 18px; color: var(--dim); flex-shrink: 0; transition: transform 150ms var(--ease), color 150ms ease; }
+    .link-card:hover .go { color: var(--accent); transform: translate(2px, -2px); }
+
+
+    footer { border-top: 1px solid var(--line); }
+    footer .wrap { padding-top: 24px; padding-bottom: 32px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--dim); }
+    footer a { color: var(--dim); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    /* One load-in moment for the header */
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .rise { animation: rise 520ms var(--ease) both; }
+    .d1 { animation-delay: 60ms; } .d2 { animation-delay: 120ms; } .d3 { animation-delay: 180ms; }
+
+    /* Very narrow phones: drop the Home label, keep the icon */
+    @media (max-width: 400px) {
+      .nav-home { padding: 0 10px; }
+      .nav-home .label { display: none; }
+    }
+    /* Larger phones and up */
+    @media (min-width: 560px) {
+      .wrap { padding: 0 24px; }
+      .ctas { flex-direction: row; flex-wrap: wrap; }
+      .ctas .btn { flex: 1 1 auto; }
+    }
+    /* Tablets and desktops */
+    @media (min-width: 768px) {
+      .wrap { padding: 0 32px; }
+      .nav .wrap { height: 68px; }
+      .nav-link, .nav-sep { display: inline-block; }
+      .nav-home { margin-right: 6px; }
+      .hero { padding-top: 88px; padding-bottom: 96px; }
+      .hello { margin-bottom: 20px; }
+      .hero-sub { margin-top: 24px; font-size: 19px; }
+      .ctas { margin-top: 36px; }
+      .hero .ctas .btn { flex: 0 0 auto; }
+      .section { padding: 88px 0; }
+      .section-title { font-size: 40px; }
+      .section-body { margin-top: 36px; }
+      .tile { padding: 24px; }
+      .games { grid-template-columns: 2fr 1fr 1fr; }
+      .tile.main { display: flex; flex-direction: column; align-items: flex-start; }
+      .parts > div { grid-template-columns: 200px minmax(0, 1fr); padding: 16px 24px; }
+      .links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .rise { animation: none; }
+      .btn, .icon-btn, .nav-link, .link-card, .link-card .go { transition: none; }
+      .icon-btn:hover, .link-card:hover, .link-card:hover .go { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="/gaming/"><img src="/assets/logo-games.svg" alt="">Beginn_</a>
+      <div class="nav-right">
+        <a class="nav-home" href="/" aria-label="Home"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg><span class="label">Home</span></a>
+        <a class="nav-link" href="#playing">Playing</a>
+        <a class="nav-link" href="#pc">My PC</a>
+        <a class="nav-link" href="#watch">Watch</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="wrap hero">
+      <p class="hello rise">@Beginn_</p>
+      <h1 class="rise d1">Mostly Deadlock.<br>Still mediocre.</h1>
+      <p class="hero-sub rise d2">I stream on Twitch when I can. Here's what I'm playing and the PC I built to play it on.</p>
+      <div class="ctas rise d3">
+        <a class="btn btn-primary" href="https://www.twitch.tv/beginn_"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H48A16,16,0,0,0,32,48V192a16,16,0,0,0,16,16H72v32l40-32h32l80-64V48A16,16,0,0,0,208,32Zm0,104.300l-69.600,55.700H106.400L88,206.700V192H48V48H208ZM160,136V88a8,8,0,0,1,16,0v48a8,8,0,0,1-16,0Zm-48,0V88a8,8,0,0,1,16,0v48a8,8,0,0,1-16,0Z"/></svg>Watch on Twitch</a>
+        <a class="btn btn-ghost" href="#pc">See my PC</a>
+      </div>
+    </header>
+
+    <!-- 1. Games. Change these when you switch games. -->
+    <section id="playing" class="section" aria-labelledby="playing-title">
+      <div class="wrap">
+        <h2 id="playing-title" class="section-title">What I'm playing</h2>
+        <div class="section-body games">
+          <article class="tile main">
+            <span class="tag">Main game</span>
+            <h3>Deadlock</h3>
+            <p>What I play most, on and off stream.</p>
+          </article>
+          <article class="tile">
+            <h3>FC 27</h3>
+            <p>The other one I stream.</p>
+          </article>
+          <article class="tile">
+            <h3>CS2</h3>
+            <p>Tiger Tooth knife, Overtake gloves.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PC. One <div> per part. -->
+    <section id="pc" class="section" aria-labelledby="pc-title">
+      <div class="wrap">
+        <h2 id="pc-title" class="section-title">My PC</h2>
+        <p class="section-lead">I built it myself, cable management included.</p>
+        <dl class="section-body parts">
+          <div><dt>Graphics</dt><dd>ASUS ROG Astral RTX 5080</dd></div>
+          <div><dt>Processor</dt><dd>AMD Ryzen 7 9800X3D</dd></div>
+          <div><dt>Motherboard</dt><dd>Gigabyte X870 Aorus Elite</dd></div>
+          <div><dt>Cooler</dt><dd>Thermalright Vision AIO</dd></div>
+          <div><dt>Case</dt><dd>Lian Li O11 Vision Compact</dd></div>
+          <div><dt>Fans and cables</dt><dd>Lian Li wireless fans and Strimers</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 3. Links -->
+    <section id="watch" class="section" aria-labelledby="watch-title">
+      <div class="wrap">
+        <h2 id="watch-title" class="section-title">Watch and read</h2>
+        <p class="section-lead">My streams, my videos, and the games blog I write for.</p>
+        <div class="section-body links">
+          <a class="link-card" href="https://www.twitch.tv/beginn_">
+            <span class="fact-ico"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H48A16,16,0,0,0,32,48V192a16,16,0,0,0,16,16H72v32l40-32h32l80-64V48A16,16,0,0,0,208,32Zm0,104.300l-69.600,55.700H106.400L88,206.700V192H48V48H208ZM160,136V88a8,8,0,0,1,16,0v48a8,8,0,0,1-16,0Zm-48,0V88a8,8,0,0,1,16,0v48a8,8,0,0,1-16,0Z"/></svg></span>
+            <span class="text"><strong>Twitch</strong><span class="handle">beginn_</span></span>
+            <svg class="go" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+          </a>
+          <a class="link-card" href="https://www.youtube.com/@Beginnnnn">
+            <span class="fact-ico"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M164.44,121.34l-48-32A8,8,0,0,0,104,96v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,145.05V111l25.58,17ZM216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200Z"/></svg></span>
+            <span class="text"><strong>YouTube</strong><span class="handle">@Beginnnnn</span></span>
+            <svg class="go" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+          </a>
+          <a class="link-card" href="https://hydroxide.me">
+            <span class="fact-ico"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M248,92.68a15.86,15.86,0,0,0-4.69-11.31L174.63,12.68a16,16,0,0,0-22.63,0L123.57,41.11l-58,21.77A16.06,16.06,0,0,0,55.35,75.23L32.11,214.68A8,8,0,0,0,40,224a8.4,8.4,0,0,0,1.32-.11l139.44-23.24a16,16,0,0,0,12.35-10.17l21.77-58L243.31,104A15.87,15.87,0,0,0,248,92.68Zm-69.87,92.19L63.32,204l47.37-47.37a28,28,0,1,0-11.32-11.32L52,192.7,71.13,77.86,126,57.29,198.7,130ZM112,132a12,12,0,1,1,12,12A12,12,0,0,1,112,132Zm96-15.32L139.31,48l24-24L232,92.68Z"/></svg></span>
+            <span class="text"><strong>Game reviews</strong><span class="handle">hydroxide.me</span></span>
+            <svg class="go" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Bryan Davila</span>
+      <a href="/">Back to beginn.me</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
