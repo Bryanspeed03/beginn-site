@@ -39,6 +39,7 @@ h1, h2, h3, p, dl, dd, ol, figure { margin: 0; }
 ol { padding: 0; list-style: none; }
 a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+h1:focus { outline: none; }
 img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3 { font-weight: 550; letter-spacing: -.04em; line-height: 1.05; }
 .wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--side); }

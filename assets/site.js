@@ -64,3 +64,70 @@ addEventListener('pageshow', () => document.querySelectorAll('.go').forEach(e =>
   addEventListener('pageshow', label);
   label();
 }
+
+// 4. Instant tabs: fetch the next page and swap it in, so the browser never does a full load.
+//    If anything goes wrong, the link just works the normal way.
+if (window.fetch && window.DOMParser && history.pushState) {
+  const pages = new Map();
+  const local = a => a && a.origin === location.origin && a.pathname.endsWith('/') && !a.hash && !a.target;
+  const get = path => {
+    if (!pages.has(path)) pages.set(path, fetch(path).then(r => {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    }).catch(err => { pages.delete(path); throw err; }));
+    return pages.get(path);
+  };
+  const warm = path => get(path).catch(() => {});
+
+  // Get pages ready before the click
+  for (const type of ['pointerover', 'touchstart', 'focusin'])
+    addEventListener(type, e => { const a = e.target.closest?.('a'); if (local(a)) warm(a.pathname); }, { passive: true });
+  addEventListener('load', () => setTimeout(() =>
+    document.querySelectorAll('.head nav a').forEach(a => a.pathname !== location.pathname && warm(a.pathname)), 600));
+
+  history.scrollRestoration = 'manual';
+  if (history.state?.y) scrollTo(0, history.state.y);
+  let here = location.pathname, turn = 0, timer;
+  const remember = () => history.replaceState({ y: scrollY }, '');
+  addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(remember, 120); }, { passive: true });
+
+  async function go(path, y) {
+    const mine = ++turn;
+    let next;
+    try { next = new DOMParser().parseFromString(await get(path), 'text/html'); } catch { location.href = path; return; }
+    if (mine !== turn) return;                       // a newer click won
+    if (!next.querySelector('main')) { location.href = path; return; }
+    const from = here, html = document.documentElement;
+    const swap = () => {
+      for (const s of ['main', '.foot', '.head nav', '.brand']) document.querySelector(s).replaceWith(next.querySelector(s));
+      document.body.dataset.s = next.body.dataset.s;
+      document.title = next.title;
+      for (const s of ['link[rel=canonical]', 'link[rel=icon][type]', 'meta[name=description]']) {
+        const a = document.querySelector(s), b = next.querySelector(s);
+        if (a && b) a.replaceWith(b);
+      }
+      html.classList.remove('opening');
+      document.querySelector('.head').classList.remove('away');
+      scrollTo(0, y);
+      const h = document.querySelector('h1');        // tells screen readers the page changed
+      h.tabIndex = -1; h.focus({ preventScroll: true });
+      here = path;
+    };
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
+    const before = pair(document, path);
+    let after = () => {};
+    const t = document.startViewTransition(() => { before(); swap(); after = arrive(document, from); });
+    t.finished.finally(() => after());
+  }
+
+  addEventListener('click', e => {
+    const a = e.target.closest?.('a');
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !local(a)) return;
+    e.preventDefault();
+    if (a.pathname === location.pathname) return scrollTo({ top: 0, behavior: 'smooth' });
+    clearTimeout(timer); remember();
+    history.pushState({ y: 0 }, '', a.pathname);
+    go(a.pathname, 0);
+  });
+  addEventListener('popstate', e => { clearTimeout(timer); go(location.pathname, e.state?.y || 0); });
+}
