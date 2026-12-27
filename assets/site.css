@@ -195,22 +195,30 @@ main > .rows:last-child { border-bottom: 0; }
   .mode { width: 40px; }
 }
 
+/* Opening: the name comes into focus, then the line, then the rows. Once per visit. */
+@keyframes focus { from { opacity: 0; filter: blur(12px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+.opening .name span { animation: focus 1000ms var(--ease) calc(var(--wait, 0ms) + var(--i) * 45ms) both; }
+.opening .intro { animation: focus 900ms var(--ease) calc(var(--wait, 0ms) + 750ms) both; }
+.opening .home .row { animation: rise 800ms var(--ease) calc(var(--wait, 0ms) + 1100ms + var(--i) * 90ms) both; }
+.opening .now { animation: rise 800ms var(--ease) calc(var(--wait, 0ms) + 1500ms) both; }
+
 /* Page changes. The row you click grows into the next page's color field
    and its title travels with it. Browsers without support just load the page. */
 @view-transition { navigation: auto; }
 ::view-transition { background: var(--bg); }  /* what shows between the two pages */
-::view-transition-group(*) { animation-duration: 480ms; animation-timing-function: var(--ease); }
-::view-transition-old(root) { animation-duration: 160ms; }
-::view-transition-new(root) { animation-duration: 320ms; animation-delay: 80ms; animation-fill-mode: both; }
+::view-transition-group(*) { animation-duration: 640ms; animation-timing-function: var(--ease); }
+::view-transition-old(root) { animation-duration: 200ms; }
+::view-transition-new(root) { animation-duration: 440ms; animation-delay: 110ms; animation-fill-mode: both; }
 ::view-transition-image-pair(field) { overflow: clip; isolation: auto; }
 @keyframes in { from { opacity: 0; } }
 ::view-transition-old(field), ::view-transition-new(field) { width: 100%; height: 100%; object-fit: none; object-position: left top; mix-blend-mode: normal; }
 ::view-transition-old(field) { animation: none; }
-::view-transition-new(field) { animation: in 200ms ease both; }
+::view-transition-new(field) { animation: in 280ms ease both; }
 /* Going home: the color lets go right away while the title slides back to its row */
 @keyframes out { to { opacity: 0; } }
-.homeward::view-transition-old(field) { animation: out 140ms ease-out both; }
-.homeward::view-transition-new(field) { animation: in 260ms ease 120ms both; }
+.homeward::view-transition-old(field) { animation: out 180ms ease-out both; }
+.homeward::view-transition-new(field) { animation: in 340ms ease 160ms both; }
 ::view-transition-old(title) { display: none; }
 ::view-transition-new(title) { width: auto; height: 100%; animation: none; mix-blend-mode: normal; }
 

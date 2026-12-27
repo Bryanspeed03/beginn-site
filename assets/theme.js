@@ -9,4 +9,13 @@
   apply();
   addEventListener('pageshow', e => e.persisted && apply());
   addEventListener('storage', apply);
+
+  // The homepage opening plays once per visit, and only if home is where they landed.
+  let seen = false;
+  try { seen = sessionStorage.getItem('beginn-seen'); sessionStorage.setItem('beginn-seen', '1'); } catch { seen = true; }
+  if (location.pathname !== '/') seen = true;
+  if (!seen) {
+    html.classList.add('opening');
+    setTimeout(() => html.classList.remove('opening'), 2500);
+  }
 }
