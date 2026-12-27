@@ -203,6 +203,20 @@ main > .rows:last-child { border-bottom: 0; }
 .opening .home .row { animation: rise 800ms var(--ease) calc(var(--wait, 0ms) + 1100ms + var(--i) * 90ms) both; }
 .opening .now { animation: rise 800ms var(--ease) calc(var(--wait, 0ms) + 1500ms) both; }
 
+/* Minimal homepage: one screen, your name, one line, four links */
+.mini .home { min-height: calc(100svh - var(--head) - 76px); display: flex; flex-direction: column; justify-content: center; padding-bottom: 6vh; }
+.mini .home > .wrap { width: 100%; }
+.mini .home > .wrap:last-child, .mini .home .row :is(p, .arr) { display: none; }
+.mini .name { margin-top: 0; }
+.mini .home .intro { margin-bottom: clamp(36px, 6vh, 60px); }
+.mini .home .rows { width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: var(--side); border: 0; display: flex; flex-wrap: wrap; gap: 8px 44px; }
+.mini .home .row { border: 0; }
+.mini .home .row > .wrap { display: block; padding: 8px 0; }
+.mini .home .row h2 { font-size: clamp(24px, 2.1vw, 28px); letter-spacing: -.03em; }
+.mini .home .field:is(:hover, .go, :active) { background: none; color: var(--text); }
+.mini .home .field:is(:hover, .go, :active) .u { background: var(--mark); transform: scaleX(1.7); }
+@media (max-width: 700px) { .mini .home .rows { flex-direction: column; gap: 4px; } }
+
 /* Page changes. The row you click grows into the next page's color field
    and its title travels with it. Browsers without support just load the page. */
 @view-transition { navigation: auto; }
