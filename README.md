@@ -38,6 +38,8 @@ The workflow is in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml
 - `assets/site.js` the top bar, page changes and the light/dark button
 - `assets/theme.js` remembers light or dark before the page draws
 
+After changing a file in `assets/`, change the `?v=` number in the HTML pages so browsers fetch the new one.
+
 To add a project, copy a row in `work/index.html` and put its page in `work/project-name/index.html`.
 Spots marked `LATER` in the HTML are waiting for photos or text.
 
