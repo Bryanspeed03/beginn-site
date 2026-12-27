@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSH Log Analyzer, Bryan Davila</title>
+<meta name="description" content="A Python tool that finds brute-force attempts and odd logins in Linux SSH logs.">
+<link rel="canonical" href="https://beginn.me/work/ssh-log-analyzer/">
+<meta name="theme-color" content="#0e0f11">
+<meta property="og:title" content="SSH Log Analyzer, Bryan Davila">
+<meta property="og:description" content="A Python tool that finds brute-force attempts and odd logins in Linux SSH logs.">
+<meta property="og:image" content="https://beginn.me/assets/og.png">
+<meta property="og:url" content="https://beginn.me/work/ssh-log-analyzer/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon-work.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body data-s="work">
+<header class="head"><div class="wrap"><a class="brand" href="/" aria-label="beginn.me home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#F4F5F7"/><stop offset="1" stop-color="#C9CDD3"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><rect x="12" y="11" width="7" height="38" rx="1.5" fill="#0A0B0D"/><circle cx="23.5" cy="37.5" r="8" fill="none" stroke="#0A0B0D" stroke-width="7"/><rect class="dash" x="40" y="42" width="13" height="7" rx="1.5" fill="#2E6BE6"/></svg><b>beginn.me</b></a><div class="tools"><nav aria-label="Main"><a href="/">Home</a><a href="/work/" aria-current=page>Work</a><a href="/cards/">Cards</a><a href="/gaming/">Gaming</a></nav><button class="mode" id="mode" type="button" aria-label="Switch to light mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.300 8.300 0 0 1 9.500 4 8.300 8.300 0 1 0 20 14.500Z"/></svg></button></div></div></header>
+<main><div class="wrap proj"><a class="back" href="/work/">← All work</a><h1><span>SSH Log Analyzer</span></h1>
+<p class="lead">A Python tool that reads Linux SSH logs, picks out the logins that look like an attack, and writes them up in plain English.</p>
+<div class="links"><a href="https://github.com/Bryanspeed03/ssh-log-analyzer">Code on GitHub</a></div>
+<figure><div class="shot"><img src="/assets/img/ssh-log-analyzer.png" width="1047" height="342" alt="Terminal output: 141 events parsed, 100 failed logins, two brute-force IPs, two IPs guessing usernames, and one off-hours login."></div><figcaption>A run on sample data: 141 events, two attackers caught.</figcaption></figure>
+<section class="part"><h2>What it looks for</h2><dl><div><dt>Brute force</dt><dd>One IP with 10 or more failed logins inside 10 minutes.</dd></div><div><dt>Username guessing</dt><dd>One IP trying three or more usernames that don't exist.</dd></div><div><dt>Off-hours logins</dt><dd>Successful logins between midnight and 5 AM, worth a second look.</dd></div></dl></section>
+<section class="part"><h2>The report</h2><p>The findings go to a JSON file. A second script sends them to the Claude API, which writes a short incident report with the main threats and next steps.</p></section>
+<!-- LATER: remove this line and the closing arrow line to show it.
+<section class="part"><h2>What I learned</h2><p>Your two or three sentences here.</p></section>
+-->
+</div></main>
+<footer class="foot"><div class="wrap"><div>© 2026 Bryan Davila</div><span><a href="https://github.com/Bryanspeed03">GitHub</a><a href="https://linkedin.com/in/bryandavila/">LinkedIn</a><a href="mailto:bryan@beginn.me">bryan@beginn.me</a></span></div></footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>

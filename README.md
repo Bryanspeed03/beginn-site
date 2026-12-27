@@ -30,6 +30,16 @@ The workflow is in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml
 - `/work` projects, experience and resume
 - `/cards` Bryan's Card World, my trading card business
 - `/gaming` what I play and my PC build
+- `/work/this-website` and `/work/ssh-log-analyzer` one page per project
+
+## Where things are
+
+- `assets/site.css` every color, size and animation, for all pages
+- `assets/site.js` the top bar, page changes and the light/dark button
+- `assets/theme.js` remembers light or dark before the page draws
+
+To add a project, copy a row in `work/index.html` and put its page in `work/project-name/index.html`.
+Spots marked `LATER` in the HTML are waiting for photos or text.
 
 ## Run it locally
 
