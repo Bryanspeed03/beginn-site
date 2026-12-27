@@ -196,7 +196,7 @@ main > .rows:last-child { border-bottom: 0; }
   .mode { width: 40px; }
 }
 
-/* Opening: the name comes into focus, then the line, then the rows. Once per visit. */
+/* Opening: the name comes into focus, then the line, then the rows. */
 @keyframes focus { from { opacity: 0; filter: blur(12px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 .opening .name span { animation: focus 1000ms var(--ease) calc(var(--wait, 0ms) + var(--i) * 45ms) both; }
