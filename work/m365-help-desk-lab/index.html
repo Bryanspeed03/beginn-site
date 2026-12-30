@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft 365 Help Desk Lab, Bryan Davila</title>
+<meta name="description" content="Six help desk tickets worked in a Microsoft 365 test company: accounts, MFA, shared mailboxes, offboarding and sign-in logs.">
+<link rel="canonical" href="https://beginn.me/work/m365-help-desk-lab/">
+<meta name="theme-color" content="#0e0f11">
+<meta property="og:title" content="Microsoft 365 Help Desk Lab, Bryan Davila">
+<meta property="og:description" content="Six help desk tickets worked in a Microsoft 365 test company: accounts, MFA, shared mailboxes, offboarding and sign-in logs.">
+<meta property="og:image" content="https://beginn.me/assets/og.png">
+<meta property="og:url" content="https://beginn.me/work/m365-help-desk-lab/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon-work.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/theme.js?v=20261227b"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261227b">
+</head>
+<body data-s="work">
+<header class="head"><div class="wrap"><a class="brand" href="/" aria-label="beginn.me home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#F4F5F7"/><stop offset="1" stop-color="#C9CDD3"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><rect x="12" y="11" width="7" height="38" rx="1.5" fill="#0A0B0D"/><circle cx="23.5" cy="37.5" r="8" fill="none" stroke="#0A0B0D" stroke-width="7"/><rect class="dash" x="40" y="42" width="13" height="7" rx="1.5" fill="#2E6BE6"/></svg><b>beginn.me</b></a><div class="tools"><nav aria-label="Main"><a href="/">Home</a><a href="/work/" aria-current=page>Work</a><a href="/cards/">Cards</a><a href="/gaming/">Gaming</a></nav><button class="mode" id="mode" type="button" aria-label="Switch to light mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.300 8.300 0 0 1 9.500 4 8.300 8.300 0 1 0 20 14.500Z"/></svg></button></div></div></header>
+<main><div class="wrap proj"><a class="back" href="/work/">← All work</a><h1><span>Microsoft 365 Help Desk Lab</span></h1>
+<p class="lead">I set up a fake company in Microsoft 365 and worked six common help desk tickets, playing both the user and the IT person.</p>
+<div class="links"><a href="https://github.com/Bryanspeed03/m365-helpdesk-lab">Full write-up on GitHub</a></div>
+<figure><div class="shot" style="background:#fff"><img style="max-width:760px;min-width:0;margin:0" src="/assets/img/m365-sign-in-log.png" width="1090" height="488" alt="Microsoft Entra sign-in details: status Failure, error code 50057, failure reason: the user account is disabled."></div><figcaption>The sign-in log from the last ticket. The password was never the problem.</figcaption></figure>
+<section class="part"><h2>The tickets</h2><dl><div><dt>New hire</dt><dd>Made the account, added a license and checked that they could sign in.</dd></div><div><dt>Forgot password</dt><dd>Reset it, then signed in as the user to make sure it worked.</dd></div><div><dt>New phone</dt><dd>Turned on MFA, then got the user set up again after they lost the phone it was on.</dd></div><div><dt>Team inbox</dt><dd>Made a shared mailbox where two people can read and reply as the team.</dd></div><div><dt>Someone quit</dt><dd>Blocked their sign-in, gave a coworker their email, and took the license back last.</dd></div><div><dt>Can't log in</dt><dd>Read the sign-in log before touching anything. The account was disabled, so a password reset wouldn't have helped.</dd></div></dl></section>
+<section class="part"><h2>What went wrong</h2><div><p>I deleted a user I didn't recognize. It was the account behind the shared mailbox, so I had to restore it. Now I check what an account is before I delete it.</p><p>After the offboarding, the coworker got an error opening the old mailbox. The permissions were right, so I waited instead of changing more things. It worked about an hour later.</p></div></section>
+<section class="part"><h2>What I used</h2><p>Microsoft 365 admin center, Entra ID, Exchange admin center, Outlook and Microsoft Authenticator.</p></section>
+</div></main>
+<footer class="foot"><div class="wrap"><div>© 2026 Bryan Davila</div><span><a href="https://github.com/Bryanspeed03">GitHub</a><a href="https://linkedin.com/in/bryandavila/">LinkedIn</a><a href="mailto:bryan@beginn.me">bryan@beginn.me</a></span></div></footer>
+<script src="/assets/site.js?v=20261227b"></script>
+</body>
+</html>
